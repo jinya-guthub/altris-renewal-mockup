@@ -297,7 +297,7 @@
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-  .hero { padding: 64px 0 56px; background: #FFFFFF; }
+  .hero { padding: 96px 0 72px; background: #FFFFFF; }
   .hero-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   .hero-card {
     position: relative;
@@ -309,32 +309,33 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 12px;
-    margin-bottom: 32px;
+    gap: 0;
+    margin-bottom: 40px;
   }
   .hero-title-group { text-align: center; }
   .hero h1 {
     font-family: var(--font-en);
-    font-size: 28px;
-    line-height: 33px;
+    font-size: 20px;
+    line-height: 28px;
     font-weight: 400;
     letter-spacing: 0.06em;
-    color: var(--te85);
-    margin-bottom: 10px;
+    color: var(--te75);
+    margin-bottom: 16px;
   }
   .hero-lead {
-    font-size: 56px;
+    font-size: 48px;
     line-height: 60px;
     font-weight: 700;
+    letter-spacing: 0.02em;
     color: var(--te100);
   }
   .hero-actions {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     flex-wrap: wrap;
-    padding-top: 8px;
+    margin-top: 28px;
   }
   .btn-outline-pill {
     display: inline-flex;
@@ -668,7 +669,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>AERIALIX Plate</h1>
-          <p class="hero-lead">何もない空中に、映像が浮かぶ。</p>
+          <p class="hero-lead">何もない空中に、<br>映像が浮かぶ。</p>
         </div>
         <div class="hero-actions">
           <a href="#what" class="btn-blue-pill">さらに詳しく</a>
