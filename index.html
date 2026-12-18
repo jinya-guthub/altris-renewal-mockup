@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ASUKANET — リニューアル提案モックアップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero { padding: 72px 0 96px; border-bottom: 1px solid var(--te15); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: 48px; line-height: 56px; font-weight: 500; color: var(--te95); margin-bottom: 24px; }
+  .hero h1 .accent-word { color: var(--ts45); }
+  .hero-lead { font-size: 17px; line-height: 28px; color: var(--te85); margin-bottom: 32px; }
+  .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+  .stage-shell { background: var(--te5); border: 1px solid var(--te25); border-radius: 24px; padding: 16px; }
+  .stage {
+    position: relative; height: 360px; border-radius: 8px; background: var(--te100);
+    overflow: hidden; perspective: 1000px; display: flex; align-items: center; justify-content: center;
+  }
+  .stage-hint { position: absolute; top: 16px; left: 16px; font-size: 12px; line-height: 20px; color: var(--te35); z-index: 5; }
+  .holo-rig { position: relative; width: 280px; height: 272px; transform-style: preserve-3d; transition: transform 0.24s ease-out; }
+  .source-display {
+    position: absolute; bottom: 8px; left: 50%; width: 160px; height: 48px;
+    transform: translateX(-50%) rotateX(68deg); background: var(--ts45); border-radius: 6px;
+    box-shadow: 0 0 28px rgba(5, 165, 252, 0.55); display: flex; align-items: center; justify-content: center;
+    font-size: 10px; line-height: 16px; font-weight: 500; color: #FFFFFF;
+  }
+  .optical-plate {
+    position: absolute; bottom: 56px; left: 50%; width: 208px; height: 96px;
+    transform: translateX(-50%) rotateX(56deg) translateZ(8px);
+    background: rgba(183, 229, 254, 0.14); border: 1px solid var(--ts25); border-radius: 8px;
+  }
+  .plate-caption { position: absolute; right: 8px; bottom: 6px; font-size: 10px; line-height: 16px; color: var(--ts15); }
+  .light-beam {
+    position: absolute; bottom: 40px; left: 50%; width: 168px; height: 156px; transform: translateX(-50%);
+    background: linear-gradient(to top, rgba(5, 165, 252, 0.26), rgba(5, 165, 252, 0));
+    clip-path: polygon(16% 100%, 84% 100%, 100% 0%, 0% 0%); pointer-events: none;
+  }
+  .floating-ui {
+    position: absolute; top: 20px; left: 50%; width: 240px; transform: translateX(-50%) translateZ(48px);
+    background: rgba(255, 255, 255, 0.10); border: 1px solid var(--ts45); border-radius: 16px;
+    padding: 16px; backdrop-filter: blur(8px); box-shadow: 0 0 32px rgba(5, 165, 252, 0.30);
+    animation: floatY 3.6s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateX(-50%) translateZ(48px) translateY(0); }
+    50% { transform: translateX(-50%) translateZ(48px) translateY(-6px); }
+  }
+  .floating-meta { font-size: 10px; line-height: 16px; color: var(--ts25); margin-bottom: 4px; }
+  .floating-title { font-size: 14px; line-height: 20px; font-weight: 500; color: #FFFFFF; margin-bottom: 12px; }
+  .floating-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .holo-btn {
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(183, 229, 254, 0.45); color: #FFFFFF;
+    border-radius: 8px; padding: 8px 4px; font-family: var(--font-en); font-size: 12px; line-height: 16px;
+    font-weight: 500; cursor: pointer; transition: background 0.1s ease;
+  }
+  .holo-btn.active, .holo-btn:hover { background: var(--ts45); border-color: var(--ts45); }
+  .holo-status { margin-top: 8px; font-size: 12px; line-height: 20px; color: var(--ts15); }
+  .scene-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .scene-tab {
+    background: transparent; border: none; color: var(--te65); font-family: var(--font-ja);
+    font-size: 12px; line-height: 20px; padding: 8px 4px; border-radius: 8px; cursor: pointer;
+  }
+  .scene-tab.active { background: var(--te15); color: var(--te100); font-weight: 500; }
+
+  .principle-item { border-top: 1px solid var(--te25); padding-top: 24px; }
+  .principle-num { font-family: var(--font-en); font-size: 12px; line-height: 20px; color: var(--te55); margin-bottom: 8px; }
+  .principle-item h3 { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--te95); margin-bottom: 12px; }
+  .principle-item p { font-size: 14px; line-height: 24px; color: var(--te75); }
+
+  .biz-featured {
+    background: var(--te5); border: 1px solid var(--te25); border-radius: 24px; padding: 40px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; margin-bottom: 24px;
+  }
+  .biz-featured h3 { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--te95); margin-bottom: 16px; }
+  .biz-featured p { font-size: 17px; line-height: 28px; color: var(--te85); margin-bottom: 24px; }
+  .spec-cell { background: #FFFFFF; border: 1px solid var(--te25); border-radius: 8px; padding: 16px; }
+  .spec-val { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--te95); margin-bottom: 4px; }
+  .spec-lbl { font-size: 12px; line-height: 20px; color: var(--te65); }
+
+  .news-list { list-style: none; border-top: 1px solid var(--te25); }
+  .news-item {
+    display: grid; grid-template-columns: 88px 96px 1fr; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--te15); font-size: 14px; line-height: 24px;
+  }
+  .news-date { font-family: var(--font-en); font-size: 12px; color: var(--te65); }
+  .news-cat { font-size: 12px; line-height: 20px; background: var(--te5); color: var(--te75); padding: 2px 8px; border-radius: 4px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .biz-featured { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; line-height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">
+  <div class="proposal-bar-inner">
+    <span>非公式・リニューアル提案モックアップ（underline合同会社 作成）｜全6ページ構成</span>
+    <span>カラー：TE階調＋TS45｜書体：Noto Sans JP ＋ Jost</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="ASUKANET">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M4 21L13 13H24L15 21H4Z" fill="#252636"/>
+        <path d="M8 10L15 4H24L17 10H8Z" fill="#05A5FC"/>
+      </svg>
+      <span class="brand-wordmark">ASUKANET</span>
+    </a>
+    <nav>
+      <a href="aerial.html">空中ディスプレイ</a>
+      <a href="business.html">事業内容</a>
+      <a href="ir.html">ニュース・IR</a>
+      <a href="company.html">企業情報・採用</a>
+      <a href="contact.html" class="nav-contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">AERIAL DISPLAY TECHNOLOGY</div>
+        <h1>何もない空中に、<br><span class="accent-word">映像が浮かぶ。</span></h1>
+        <p class="hero-lead">
+          特殊な光学プレートを1枚通すだけで、ディスプレイの映像を空中に結像する。
+          専用メガネも、画面に触れることも要らない次世代の空中インターフェース。
+        </p>
+        <div class="hero-actions">
+          <a href="aerial.html" class="btn-capsule">空中ディスプレイを詳しく見る</a>
+          <a href="business.html" class="link-underline">3つの事業を見る</a>
+        </div>
+      </div>
+
+      <div class="stage-shell">
+        <div class="stage" id="stage">
+          <span class="stage-hint">角度を動かし、空中のボタンを押せます</span>
+          <div class="holo-rig" id="holoRig">
+            <div class="light-beam"></div>
+            <div class="floating-ui">
+              <div class="floating-meta" id="sceneMeta">AERIAL UI — 非接触エレベーター</div>
+              <div class="floating-title" id="sceneTitle">触れずに、空中の階数を選ぶ</div>
+              <div class="floating-btns" id="holoBtns">
+                <button class="holo-btn active" data-msg="5F を非接触で選択">5F</button>
+                <button class="holo-btn" data-msg="12F を非接触で選択">12F</button>
+                <button class="holo-btn" data-msg="ドア開 を操作">OPEN</button>
+              </div>
+              <div class="holo-status" id="holoStatus">5F を非接触で選択</div>
+            </div>
+            <div class="optical-plate"><span class="plate-caption">光学プレート</span></div>
+            <div class="source-display">内蔵ディスプレイ</div>
+          </div>
+        </div>
+        <div class="scene-tabs" id="sceneTabs">
+          <button class="scene-tab active" data-scene="elevator">エレベーター</button>
+          <button class="scene-tab" data-scene="auto">車載コクピット</button>
+          <button class="scene-tab" data-scene="medical">医療現場</button>
+          <button class="scene-tab" data-scene="signage">サイネージ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="kicker">WHAT IS IT</div>
+    <h2 class="sec-title">プレート1枚で、空間が画面になる。</h2>
+    <p class="sec-lead">
+      私たちが開発しているのは、映像を空中に浮かべる光学プレートです。
+      既存のディスプレイの前に斜めに置くだけで、何もない空間に鮮明な像を結びます。
+    </p>
+    <div class="grid-3">
+      <div class="principle-item">
+        <div class="principle-num">01</div>
+        <h3>裸眼でそのまま見える</h3>
+        <p>内蔵ディスプレイの光をプレート内部で2回反射させ、対称の位置に実像を結ぶ。VRゴーグルも専用メガネも必要ない。</p>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">02</div>
+        <h3>空中でそのまま操作できる</h3>
+        <p>空間センサーと組み合わせることで、浮かんだボタンを指で押す非接触操作を実現する。医療や公共施設の衛生課題に直結する。</p>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">03</div>
+        <h3>ガラスと樹脂で量産できる</h3>
+        <p>高精細なガラス製に加え、軽量・低コストな樹脂製プレートを展開。車載から商業施設まで幅広い製品に組み込める。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="kicker">BUSINESS</div>
+    <h2 class="sec-title">3つの事業領域</h2>
+    <p class="sec-lead">
+      空中ディスプレイ事業を成長の核としながら、国内で確かな基盤を持つフューネラル事業・フォトブック事業の3本柱で展開しています。
+    </p>
+
+    <div class="biz-featured">
+      <div>
+        <span class="tag">主軸事業</span>
+        <h3>空中ディスプレイ事業</h3>
+        <p>
+          独自の空中結像プレートを核に、非接触タッチパネル、車載ディスプレイ、空間サイネージまで、世界中の新しい操作体験を支えます。
+        </p>
+        <a href="aerial.html" class="link-underline">空中ディスプレイの詳細・仕様を見る</a>
+      </div>
+      <div class="grid-2" style="gap:16px;">
+        <div class="spec-cell"><div class="spec-val">不要</div><div class="spec-lbl">専用メガネ・装着機器</div></div>
+        <div class="spec-cell"><div class="spec-val">2素材</div><div class="spec-lbl">ガラス製／樹脂製プレート</div></div>
+        <div class="spec-cell"><div class="spec-val">非接触</div><div class="spec-lbl">センサー連携による空中操作</div></div>
+        <div class="spec-cell"><div class="spec-val">量産対応</div><div class="spec-lbl">車載・医療・商業施設向け</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">フューネラル事業</span>
+        <h3>遺影写真加工と葬儀DX</h3>
+        <p style="margin-bottom:24px;">葬儀葬祭市場に特化し、遺影写真のデジタル加工・合成・高速配信から、葬儀空間のデジタル演出までを一貫して提供しています。</p>
+        <a href="business.html#funeral" class="link-underline">フューネラル事業を見る</a>
+      </div>
+      <div class="card">
+        <span class="tag">フォトブック事業</span>
+        <h3>1冊からの本格写真集</h3>
+        <p style="margin-bottom:24px;">インターネット経由で1冊から受注・製作する高品質フォトブック。プロ写真家向けアルバムから個人向けサービスまで幅広く展開しています。</p>
+        <a href="business.html#photobook" class="link-underline">フォトブック事業を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="grid-2" style="grid-template-columns:1.35fr 1fr;gap:48px;align-items:start;">
+      <div>
+        <div class="kicker">NEWS</div>
+        <h2 class="sec-title">最新ニュース</h2>
+        <ul class="news-list">
+          <li class="news-item"><span class="news-date">2026.12.XX</span><span class="news-cat">空中3D</span><span>樹脂製プレートの車載・商業施設向け採用事例を公開</span></li>
+          <li class="news-item"><span class="news-date">2026.12.XX</span><span class="news-cat">IR情報</span><span>四半期決算短信および決算説明資料を掲載</span></li>
+          <li class="news-item"><span class="news-date">2026.11.XX</span><span class="news-cat">空中3D</span><span>国際ディスプレイ展示会へ最新モジュールを出展</span></li>
+          <li class="news-item"><span class="news-date">2026.11.XX</span><span class="news-cat">お知らせ</span><span>フューネラル・フォトブック各事業の最新アップデート</span></li>
+        </ul>
+        <div style="margin-top:20px;"><a href="ir.html" class="link-underline">ニュース・IR一覧を見る</a></div>
+      </div>
+      <div class="card-soft">
+        <div class="kicker">INVESTOR RELATIONS</div>
+        <h3>株主・投資家の皆さまへ</h3>
+        <p style="margin-bottom:20px;">業績ハイライト、決算資料、適時開示など最新のIR情報へアクセスできます。</p>
+        <a href="ir.html" class="btn-capsule">IR情報ページへ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="brand">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 21L13 13H24L15 21H4Z" fill="#252636"/>
+          <path d="M8 10L15 4H24L17 10H8Z" fill="#05A5FC"/>
+        </svg>
+        <span class="brand-wordmark" style="font-size:17px;">ASUKANET</span>
+      </a>
+      <div class="footer-nav">
+        <a href="aerial.html">空中ディスプレイ</a>
+        <a href="business.html">事業内容</a>
+        <a href="ir.html">ニュース・IR</a>
+        <a href="company.html">企業情報・採用</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+    <div>※本ページは underline合同会社 による非公式リニューアル提案モックアップです（noindex・公式ロゴ/写真未使用）。</div>
+  </div>
+</footer>
+
+<script>
+  const stage = document.getElementById('stage');
+  const rig = document.getElementById('holoRig');
+  stage.addEventListener('mousemove', (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    rig.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 14}deg)`;
+  });
+  stage.addEventListener('mouseleave', () => { rig.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+
+  const scenes = {
+    elevator: { meta: 'AERIAL UI — 非接触エレベーター', title: '触れずに、空中の階数を選ぶ', btns: [{ label: '5F', msg: '5F を非接触で選択' }, { label: '12F', msg: '12F を非接触で選択' }, { label: 'OPEN', msg: 'ドア開 を操作' }] },
+    auto: { meta: 'AERIAL UI — 車載コクピット', title: '視線を落とさず、空中で操作する', btns: [{ label: '22°C', msg: '空調を 22°C に設定' }, { label: 'NAVI', msg: 'ルートを空中表示' }, { label: 'CALL', msg: 'ハンズフリー通話' }] },
+    medical: { meta: 'AERIAL UI — 医療現場', title: '手袋のまま触れずに画像を切替', btns: [{ label: 'CT', msg: 'CTスキャンを表示' }, { label: '200%', msg: '患部エリアを拡大' }, { label: 'NEXT', msg: '次の検査データへ' }] },
+    signage: { meta: 'AERIAL UI — 店頭サイネージ', title: '空中の商品メニューをその場で選ぶ', btns: [{ label: 'SPEC', msg: '詳細スペックを表示' }, { label: 'STOCK', msg: '店舗在庫：あり' }, { label: 'STAFF', msg: 'スタッフを呼び出し' }] }
+  };
+  const sceneMeta = document.getElementById('sceneMeta');
+  const sceneTitle = document.getElementById('sceneTitle');
+  const holoBtns = document.getElementById('holoBtns');
+  const holoStatus = document.getElementById('holoStatus');
+  function bindHoloBtns() {
+    holoBtns.querySelectorAll('.holo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        holoBtns.querySelectorAll('.holo-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        holoStatus.textContent = btn.dataset.msg;
+      });
+    });
+  }
+  bindHoloBtns();
+  document.querySelectorAll('.scene-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.scene-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const s = scenes[tab.dataset.scene];
+      sceneMeta.textContent = s.meta;
+      sceneTitle.textContent = s.title;
+      holoBtns.innerHTML = s.btns.map((b, i) => `<button class="holo-btn ${i===0?'active':''}" data-msg="${b.msg}">${b.label}</button>`).join('');
+      holoStatus.textContent = s.btns[0].msg;
+      bindHoloBtns();
+    });
+  });
+</script>
+</body>
+</html>

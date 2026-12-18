@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>お問い合わせ — ASUKANET リニューアル提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .form-wrap { max-width: 692px; }
+  .field { margin-bottom: 24px; }
+  .field label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--te95); margin-bottom: 8px; }
+  .field input, .field select, .field textarea {
+    width: 100%; border: 1px solid var(--te25); border-radius: 8px; padding: 12px 14px;
+    font-family: var(--font-ja); font-size: 14px; line-height: 24px; color: var(--te95); background: #FFFFFF;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--ts45); border-color: var(--ts45); }
+  .done-box {
+    display: none; background: var(--te5); border: 1px solid var(--te25); border-radius: 16px;
+    padding: 24px; margin-top: 24px; font-size: 14px; line-height: 24px; color: var(--te95);
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">
+  <div class="proposal-bar-inner">
+    <span>非公式・リニューアル提案モックアップ（underline合同会社 作成）</span>
+    <span>お問い合わせ・評価サンプル相談ページ</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="ASUKANET">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M4 21L13 13H24L15 21H4Z" fill="#252636"/>
+        <path d="M8 10L15 4H24L17 10H8Z" fill="#05A5FC"/>
+      </svg>
+      <span class="brand-wordmark">ASUKANET</span>
+    </a>
+    <nav>
+      <a href="aerial.html">空中ディスプレイ</a>
+      <a href="business.html">事業内容</a>
+      <a href="ir.html">ニュース・IR</a>
+      <a href="company.html">企業情報・採用</a>
+      <a href="contact.html" class="active">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / お問い合わせ</div>
+    <div class="kicker">CONTACT</div>
+    <h1>お問い合わせ・評価サンプル相談</h1>
+    <p>空中ディスプレイの評価プレート相談、各事業のご導入、IR・取材・採用に関するお問い合わせを受け付けています。</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="form-wrap">
+      <form id="contactForm">
+        <div class="field">
+          <label for="topic">お問い合わせ種別</label>
+          <select id="topic">
+            <option>空中ディスプレイ（評価プレート・導入相談）</option>
+            <option>フューネラル事業について</option>
+            <option>フォトブック事業について</option>
+            <option>IR・広報・取材について</option>
+            <option>採用について</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="company">貴社名・団体名</label>
+          <input id="company" type="text" placeholder="例：〇〇株式会社" required>
+        </div>
+        <div class="field">
+          <label for="name">お名前</label>
+          <input id="name" type="text" placeholder="例：山田 太郎" required>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input id="email" type="email" placeholder="example@company.co.jp" required>
+        </div>
+        <div class="field">
+          <label for="msg">ご相談内容</label>
+          <textarea id="msg" rows="5" placeholder="想定されている用途やサイズ、スケジュールなどをお書きください。" required></textarea>
+        </div>
+        <button type="submit" class="btn-capsule">送信する（デモ）</button>
+      </form>
+      <div class="done-box" id="doneBox">
+        お問い合わせを受け付けました（※これはモックアップ上の送信デモであり、外部へデータは送信されていません）。
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="brand">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 21L13 13H24L15 21H4Z" fill="#252636"/>
+          <path d="M8 10L15 4H24L17 10H8Z" fill="#05A5FC"/>
+        </svg>
+        <span class="brand-wordmark" style="font-size:17px;">ASUKANET</span>
+      </a>
+      <div class="footer-nav">
+        <a href="aerial.html">空中ディスプレイ</a>
+        <a href="business.html">事業内容</a>
+        <a href="ir.html">ニュース・IR</a>
+        <a href="company.html">企業情報・採用</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+    </div>
+    <div>※本ページは underline合同会社 による非公式リニューアル提案モックアップです（noindex・公式ロゴ/写真未使用）。</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('doneBox').style.display = 'block';
+  });
+</script>
+</body>
+</html>
