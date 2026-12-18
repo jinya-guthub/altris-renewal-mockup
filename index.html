@@ -286,34 +286,35 @@
   }
   .hero-top {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin-bottom: 32px;
   }
-  .hero-title-group { text-align: left; }
+  .hero-title-group { text-align: center; }
   .hero h1 {
     font-family: var(--font-en);
-    font-size: 48px;
-    line-height: 52px;
+    font-size: 56px;
+    line-height: 64px;
     font-weight: 500;
     letter-spacing: 0.02em;
     color: var(--te100);
     margin-bottom: 8px;
   }
   .hero-lead {
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 500;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
     color: var(--te85);
   }
   .hero-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
     flex-wrap: wrap;
-    padding-top: 6px;
+    padding-top: 8px;
   }
   .btn-outline-pill {
     display: inline-flex;
@@ -323,10 +324,10 @@
     color: var(--ts55);
     border: 1px solid var(--ts45);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 17px;
     line-height: 20px;
-    font-weight: 500;
-    padding: 10px 22px;
+    font-weight: 400;
+    padding: 11px 24px;
     border-radius: 999px;
     transition: background 0.2s ease, color 0.2s ease;
   }
@@ -338,10 +339,10 @@
     background: var(--ts45);
     color: #FFFFFF;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 17px;
     line-height: 20px;
-    font-weight: 500;
-    padding: 11px 24px;
+    font-weight: 400;
+    padding: 12px 24px;
     border-radius: 999px;
     transition: background 0.2s ease;
   }
@@ -598,8 +599,8 @@
           <p class="hero-lead">何もない空中に、映像が浮かぶ。</p>
         </div>
         <div class="hero-actions">
-          <a href="#ir" class="btn-outline-pill">評価キット相談</a>
           <a href="#what" class="btn-blue-pill">さらに詳しく</a>
+          <a href="#ir" class="btn-outline-pill">評価キット相談</a>
         </div>
       </div>
 
