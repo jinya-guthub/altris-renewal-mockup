@@ -126,31 +126,36 @@
     height: 52px;
   }
   .nav-dropdown-trigger {
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .nav-dropdown-trigger.is-en {
     font-family: var(--font-en);
     font-weight: 500;
     letter-spacing: 0.04em;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
   }
   .nav-dropdown-menu {
     position: absolute;
     top: 100%;
     left: 50%;
     transform: translateX(-50%) translateY(6px);
-    min-width: 280px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: saturate(180%) blur(20px);
-    border: 1px solid var(--te15);
+    min-width: 240px;
+    background: var(--te100);
+    color: #FFFFFF;
     border-radius: 16px;
-    padding: 12px;
-    box-shadow: 0 16px 40px rgba(37, 38, 54, 0.10);
+    padding: 20px 22px;
+    box-shadow: 0 20px 48px rgba(37, 38, 54, 0.24);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     z-index: 100;
+  }
+  .nav-dropdown-menu.is-wide {
+    min-width: 440px;
   }
   .nav-dropdown:hover .nav-dropdown-menu,
   .nav-dropdown:focus-within .nav-dropdown-menu {
@@ -159,23 +164,40 @@
     pointer-events: auto;
     transform: translateX(-50%) translateY(0);
   }
-  .nav-dropdown-label {
-    font-family: var(--font-en);
-    font-size: 10px;
-    line-height: 16px;
-    letter-spacing: 0.14em;
-    color: var(--te55);
-    padding: 4px 12px 8px;
+  .nav-dropdown-head {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #FFFFFF;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .nav-dropdown-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-dropdown-list.cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 20px;
   }
   .nav-dropdown-item {
     display: block;
-    padding: 10px 12px;
-    border-radius: 10px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--te15);
     text-decoration: none;
-    transition: background 0.16s ease;
+    transition: background 0.16s ease, color 0.16s ease;
   }
   .nav-dropdown-item:hover {
-    background: var(--te5);
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
   }
   .nav-dropdown-title {
     display: block;
@@ -183,13 +205,13 @@
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
-    color: var(--te100);
+    color: #FFFFFF;
   }
   .nav-dropdown-sub {
     display: block;
     font-size: 11px;
     line-height: 16px;
-    color: var(--te65);
+    color: var(--te35);
     margin-top: 2px;
   }
 
@@ -557,34 +579,89 @@
     </a>
     <nav>
       <div class="nav-dropdown">
-        <a href="#what" class="nav-dropdown-trigger">AERIALIX 3D
+        <a href="#what" class="nav-dropdown-trigger is-en">AERIALIX 3D
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
             <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <div class="nav-dropdown-menu">
-          <div class="nav-dropdown-label">LINEUP</div>
-          <a href="#top" class="nav-dropdown-item">
-            <span class="nav-dropdown-title">AERIALIX 3D Plate</span>
-            <span class="nav-dropdown-sub">軽量・量産対応の樹脂製光学プレート</span>
-          </a>
-          <a href="#what" class="nav-dropdown-item">
-            <span class="nav-dropdown-title">AERIALIX 3D Glass</span>
-            <span class="nav-dropdown-sub">高精細・高輝度のガラス製光学プレート</span>
-          </a>
-          <a href="#business" class="nav-dropdown-item">
-            <span class="nav-dropdown-title">AERIALIX 3D Live</span>
-            <span class="nav-dropdown-sub">リアルタイム空間演出・ライブ配信システム</span>
-          </a>
-          <a href="#business" class="nav-dropdown-item">
-            <span class="nav-dropdown-title">AERIALIX 3D Unit</span>
-            <span class="nav-dropdown-sub">設置してすぐ使えるオールインワン筐体</span>
-          </a>
+        <div class="nav-dropdown-menu" style="min-width:280px;">
+          <div class="nav-dropdown-head">AERIALIX 3D ラインナップ</div>
+          <ul class="nav-dropdown-list">
+            <li><a href="#top" class="nav-dropdown-item"><span class="nav-dropdown-title">AERIALIX 3D Plate</span><span class="nav-dropdown-sub">軽量・量産対応の樹脂製光学プレート</span></a></li>
+            <li><a href="#what" class="nav-dropdown-item"><span class="nav-dropdown-title">AERIALIX 3D Glass</span><span class="nav-dropdown-sub">高精細・高輝度のガラス製光学プレート</span></a></li>
+            <li><a href="#business" class="nav-dropdown-item"><span class="nav-dropdown-title">AERIALIX 3D Live</span><span class="nav-dropdown-sub">リアルタイム空間演出・ライブ配信システム</span></a></li>
+            <li><a href="#business" class="nav-dropdown-item"><span class="nav-dropdown-title">AERIALIX 3D Unit</span><span class="nav-dropdown-sub">設置してすぐ使えるオールインワン筐体</span></a></li>
+          </ul>
         </div>
       </div>
-      <a href="#business">事業内容</a>
-      <a href="#news">ニュース・IR</a>
-      <a href="#ir">企業情報・採用</a>
+
+      <div class="nav-dropdown">
+        <a href="#business" class="nav-dropdown-trigger">事業紹介</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-head">事業紹介</div>
+          <ul class="nav-dropdown-list">
+            <li><a href="#business" class="nav-dropdown-item">空中ディスプレイ事業</a></li>
+            <li><a href="#business" class="nav-dropdown-item">フューネラル事業</a></li>
+            <li><a href="#business" class="nav-dropdown-item">フォトブック事業</a></li>
+            <li><a href="#business" class="nav-dropdown-item">バーチャル/xR関連ビジネス</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#news" class="nav-dropdown-trigger">ニュース</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-head">ニュース</div>
+          <ul class="nav-dropdown-list">
+            <li><a href="#news" class="nav-dropdown-item">PR情報</a></li>
+            <li><a href="#news" class="nav-dropdown-item">イベント</a></li>
+            <li><a href="#news" class="nav-dropdown-item">IR情報</a></li>
+            <li><a href="#news" class="nav-dropdown-item">メディア掲載</a></li>
+            <li><a href="#news" class="nav-dropdown-item">お知らせ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#top" class="nav-dropdown-trigger">会社概要</a>
+        <div class="nav-dropdown-menu is-wide">
+          <div class="nav-dropdown-head">会社概要</div>
+          <ul class="nav-dropdown-list cols-2">
+            <li><a href="#top" class="nav-dropdown-item">ごあいさつ</a></li>
+            <li><a href="#top" class="nav-dropdown-item">会社情報</a></li>
+            <li><a href="#top" class="nav-dropdown-item">取締役紹介</a></li>
+            <li><a href="#top" class="nav-dropdown-item">企業理念</a></li>
+            <li><a href="#top" class="nav-dropdown-item">沿革</a></li>
+            <li><a href="#top" class="nav-dropdown-item">組織図</a></li>
+            <li><a href="#top" class="nav-dropdown-item">事業所一覧</a></li>
+            <li><a href="#top" class="nav-dropdown-item">女性活躍推進法・次世代法への取組</a></li>
+            <li><a href="#top" class="nav-dropdown-item">サステナビリティ</a></li>
+            <li><a href="#top" class="nav-dropdown-item">メディア掲載・撮影お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#ir" class="nav-dropdown-trigger">投資家情報</a>
+        <div class="nav-dropdown-menu is-wide">
+          <div class="nav-dropdown-head">投資家情報</div>
+          <ul class="nav-dropdown-list cols-2">
+            <li><a href="#ir" class="nav-dropdown-item">IRニュース</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">IRライブラリ</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">財務・業績情報</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">株式情報</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">配当・株主優待</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">株主総会</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">IRカレンダー</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">電子公告</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">よくある質問</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">IRニュースメール配信</a></li>
+            <li><a href="#ir" class="nav-dropdown-item">IRお問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a href="#ir">採用情報 ↗</a>
       <a href="#ir" class="nav-contact">お問い合わせ</a>
     </nav>
   </div>
