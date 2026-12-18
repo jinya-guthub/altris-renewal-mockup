@@ -32,6 +32,7 @@
     --ts85: #014C75;
 
     --bg: #FFFFFF;
+    --h: 52px;
     --font-ja: "Noto Sans JP", sans-serif;
     --font-en: "Jost", sans-serif;
   }
@@ -79,7 +80,7 @@
     max-width: 980px;
     margin: 0 auto;
     padding: 0 24px;
-    height: 52px;
+    height: var(--h);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -298,7 +299,7 @@
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-  .hero { padding: 96px 0 72px; background: #FFFFFF; }
+  .hero { padding: var(--h) 0 72px; background: #FFFFFF; }
   .hero-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   .hero-card {
     position: relative;
@@ -311,7 +312,7 @@
     align-items: center;
     text-align: center;
     gap: 0;
-    margin-bottom: 40px;
+    margin-bottom: var(--h);
   }
   .hero-title-group { text-align: center; }
   .hero h1 {
